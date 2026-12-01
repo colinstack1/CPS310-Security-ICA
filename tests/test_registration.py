@@ -17,17 +17,18 @@ def test_parse_seat_count_rejects_too_many():
         parse_seat_count("7")
 
 
+
 def test_create_registration_contains_expected_fields():
     registration = create_registration(
         name="Jordan Lee",
         email="jordan@example.com",
         event_name="Coding Workshop",
         seats=2,
-        check_in_code="STUDENT25",
     )
 
     assert registration["name"] == "Jordan Lee"
     assert registration["email"] == "jordan@example.com"
     assert registration["event"] == "Coding Workshop"
     assert registration["seats"] == 2
-    assert registration["check_in_code"] == "STUDENT25"
+    assert "check_in_code" not in registration
+

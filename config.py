@@ -1,8 +1,11 @@
-"""Application configuration.
 
-These values are intentionally hardcoded for the CPS 310 security ICA.
-Students should replace this approach with environment-based configuration.
-"""
+"""Application configuration loaded from environment variables."""
 
-EVENT_API_KEY = "campus-event-api-key-48392"
-ADMIN_PASSWORD = "campusadmin123"
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+EVENT_API_KEY = os.getenv("EVENT_API_KEY")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD")
